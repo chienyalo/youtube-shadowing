@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Shadowing",
+  "version": "1.7.0",
+  "description": "用 YouTube 影片練跟讀：逐句播放、錄音評分，附雙語字幕和片語文法重點。翻譯使用你電腦上的 Claude Code。",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Shadowing"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvQSJeOzQWEJx4fjsvD4OT2Gx6oupZ7jvYiJtB9mMED4k6elsErx4aKjx2g5drdvVmVhHRHtmqMhk7Obp8ns83CWwZAPCDAizg+wBqVR7GlFm3wG/9sGcCbjfzsIGEr0tB83ZA6vvtY0s9vnrymo4N+dK3kfxUS5/uV26Ve4V5Y3DlqEAYU9pUPYcnfJnJwmHrh5WX5deockRdLMqDHQ1UhbEpxyqgTiOs0FotrKP5221Vw4bnk5ekNhmrKi2mL6hmYVraeUyU9g64YhHgJ+69Mb0gG7HuEsO5xj94yqFycV5Zqf0drwLm5UQ7+P7GypJxbcBOXzLoFTcqg5K6gSswQIDAQAB"
+}

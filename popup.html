@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 240px; margin: 0; padding: 12px 14px; font: 14px/1.4 -apple-system, "PingFang TC", sans-serif; color: #222; }
+  label.row { display: flex; align-items: center; justify-content: space-between; margin: 8px 0; gap: 8px; }
+  select, input[type=range] { flex: 1; max-width: 130px; }
+  details { margin-top: 10px; border-top: 1px solid #eee; padding-top: 6px; }
+  summary { cursor: pointer; color: #666; font-size: 13px; }
+  textarea { width: 100%; box-sizing: border-box; margin-top: 4px; font: 12px/1.5 ui-monospace, monospace; }
+  .usage { font-size: 12px; line-height: 1.6; color: #444; }
+  .usage b { color: #111; }
+  .usage .muted { color: #888; }
+  .usage table { border-collapse: collapse; width: 100%; margin-top: 4px; }
+  .usage td { padding: 1px 4px 1px 0; }
+  .usage td.n { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <label class="row"><b>字幕翻譯</b> <input type="checkbox" id="enabled"></label>
+  <label class="row">翻譯成
+    <select id="targetLang">
+      <option value="zh-TW">繁體中文</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="fr">Français</option>
+    </select>
+  </label>
+  <label class="row">模型
+    <select id="model">
+      <option value="sonnet">Sonnet</option>
+      <option value="haiku">Haiku</option>
+      <option value="opus">Opus</option>
+    </select>
+  </label>
+  <label class="row">字幕對照 <input type="checkbox" id="showPanel"></label>
+
+  <details>
+    <summary>進階</summary>
+    <label class="row">專有名詞
+      <select id="termStyle">
+        <option value="annotate">中文（原文）</option>
+        <option value="keep">保留原文</option>
+        <option value="translate">全部翻中文</option>
+      </select>
+    </label>
+    <label class="row">字體大小 <input type="range" id="fontSize" min="14" max="44" step="2"> <span id="fsVal"></span></label>
+    <label class="row">YouTube 原文字幕 <input type="checkbox" id="showYtCaptions"></label>
+    <div>詞彙表</div>
+    <textarea id="glossary" rows="3" placeholder="原文 = 譯法"></textarea>
+  </details>
+  <details id="usageBox">
+    <summary>用量</summary>
+    <div id="usage" class="usage">讀取中…</div>
+  </details>
+  <script src="popup.js"></script>
+</body>
+</html>
